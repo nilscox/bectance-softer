@@ -2,11 +2,12 @@ import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 
+import { configureSofterStore } from '@softer-components/redux-adapter';
+
 import { routeTree } from './route-tree.gen';
 
+import { Provider } from 'react-redux';
 import './styles.css';
-
-const router = createRouter({ routeTree });
 
 declare module '@tanstack/react-router' {
   interface Register {
@@ -14,14 +15,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+const store = configureSofterStore({});
+
+const router = createRouter({
+  routeTree,
+  context: {
+    store,
+  },
+});
+
 const rootElement = document.getElementById('root')!;
+const root = ReactDOM.createRoot(rootElement);
 
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-
-  root.render(
-    <StrictMode>
+root.render(
+  <StrictMode>
+    <Provider store={store}>
       <RouterProvider router={router} />
-    </StrictMode>,
-  );
-}
+    </Provider>
+  </StrictMode>,
+);

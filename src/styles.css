@@ -1,1 +1,15 @@
 @import 'tailwindcss';
+
+@layer base {
+  * {
+    @apply border-gray-400;
+  }
+}
+
+@utility row {
+  @apply flex flex-row;
+}
+
+@utility col {
+  @apply flex flex-col;
+}
