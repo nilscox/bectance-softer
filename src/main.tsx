@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import './index.css';
+import './styles.css';
 
 function App() {
-  return <>App</>;
+  return <div className="text-xl">App</div>;
 }
 
 createRoot(document.getElementById('root')!).render(
