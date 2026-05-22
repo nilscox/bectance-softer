@@ -1,10 +1,10 @@
-import type { SofterStore } from '@softer-components/redux-adapter';
+import type { QueryClient } from '@tanstack/react-query';
 import { createLink, createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { CookingPot, List, Settings, ShoppingCart } from 'lucide-react';
-import type { SVGProps } from 'react';
+import type { SVGComponent } from '../utils';
 
 export const Route = createRootRouteWithContext<{
-  store: SofterStore;
+  queryClient: QueryClient;
 }>()({
   component: Layout,
 });
@@ -49,12 +49,12 @@ function Navigation() {
         Courses
       </NavLink>
 
-      <NavLink to="/shopping" Icon={List}>
-        Historique
-      </NavLink>
-
       <NavLink to="/recipes" Icon={CookingPot}>
         Recettes
+      </NavLink>
+
+      <NavLink to="/shopping" Icon={List}>
+        Historique
       </NavLink>
 
       <NavLink to="/settings" Icon={Settings}>
@@ -63,8 +63,6 @@ function Navigation() {
     </nav>
   );
 }
-
-type SVGComponent = React.ComponentType<SVGProps<SVGSVGElement>>;
 
 const NavLink = createLink(
   ({ Icon, children, ...props }: { Icon: SVGComponent } & React.ComponentProps<'a'>) => (

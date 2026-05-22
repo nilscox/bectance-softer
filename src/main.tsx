@@ -1,12 +1,11 @@
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
-
-import { configureSofterStore } from '@softer-components/redux-adapter';
+import { ToastContainer } from 'react-toastify';
 
 import { routeTree } from './route-tree.gen';
 
-import { Provider } from 'react-redux';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import './styles.css';
 
 declare module '@tanstack/react-router' {
@@ -15,12 +14,15 @@ declare module '@tanstack/react-router' {
   }
 }
 
-const store = configureSofterStore({});
+const queryClient = new QueryClient({});
 
 const router = createRouter({
   routeTree,
+  defaultPreloadStaleTime: 0,
+  scrollRestoration: true,
+  defaultPreload: 'intent',
   context: {
-    store,
+    queryClient,
   },
 });
 
@@ -29,8 +31,9 @@ const root = ReactDOM.createRoot(rootElement);
 
 root.render(
   <StrictMode>
-    <Provider store={store}>
+    <QueryClientProvider client={queryClient}>
+      <ToastContainer />
       <RouterProvider router={router} />
-    </Provider>
+    </QueryClientProvider>
   </StrictMode>,
 );
